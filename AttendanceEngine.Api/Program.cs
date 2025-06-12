@@ -24,17 +24,18 @@ builder.Services.AddOpenApi();
 builder.Services.AddMemoryCache();
 builder.Services.AddControllers();
 
-builder.Services.AddScoped<IStudentService, StudentService>();
-builder.Services.AddScoped<IStaffService, StaffService>();
-builder.Services.AddScoped<ISessionService, SessionService>();
-builder.Services.AddScoped<IIdentityService, IdentityService>();
-builder.Services.AddScoped<IDeviceService, DeviceService>();
-builder.Services.AddScoped<ICourseService, CourseService>();
-builder.Services.AddScoped<IClassroomService, ClassroomService>();
-
-builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IAttendanceService, AttendanceService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+builder.Services.AddScoped<IClassroomService, ClassroomService>();
+builder.Services.AddScoped<ICourseService, CourseService>();
 builder.Services.AddScoped<IDetectionService, DetectionService>();
+builder.Services.AddScoped<IDeviceService, DeviceService>();
+builder.Services.AddScoped<IIdentityService, IdentityService>();
+builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<ISessionService, SessionService>();
+builder.Services.AddScoped<IStaffService, StaffService>();
+builder.Services.AddScoped<IStudentService, StudentService>();
+
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
@@ -189,8 +190,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(options =>
     {
+        options.DocumentTitle = "SMARTROLL - Attendance API";
         options.SwaggerEndpoint("/swagger/v1/swagger.json", "Attendance Engine API v1");
-        options.RoutePrefix = string.Empty; // Set Swagger UI at the app's root
+        options.RoutePrefix = "docs"; // Set Swagger UI at the app's root
         options.DocExpansion(DocExpansion.None);
         options.EnableFilter();
         options.DisplayRequestDuration();
