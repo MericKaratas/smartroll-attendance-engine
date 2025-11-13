@@ -2,7 +2,7 @@
 
 namespace AttendanceEngine.DataService.Repositories.Common;
 
-public interface IRepository<TKey, TEntity> where TEntity : class
+public interface IRepository<in TKey, TEntity> where TEntity : class
 {
     DbSet<TEntity> Table { get; }
     Task<IEnumerable<TEntity>> All();

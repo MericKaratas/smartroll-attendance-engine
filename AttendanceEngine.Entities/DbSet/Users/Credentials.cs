@@ -4,7 +4,7 @@ namespace AttendanceEngine.Entities.DbSet.Users;
 
 public class Credentials
 {
-    [MaxLength(64)]
+    [MaxLength(512)]
     public required byte[] PasswordHash { get; set; }
     
     [MaxLength(128)]

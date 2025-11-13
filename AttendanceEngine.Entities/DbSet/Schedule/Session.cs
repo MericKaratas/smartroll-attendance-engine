@@ -18,9 +18,9 @@ public class Session
     
     public required bool IsCancelled { get; set; }
     
-    // public Lesson? Lesson { get; set; }
-    
     public string? CancelReason { get; set; }
+    
+    public WeeklyLesson? WeeklyLesson { get; set; }
     
     public ICollection<Attendance.Attendance> Attendances { get; set; } = new List<Attendance.Attendance>();
 }

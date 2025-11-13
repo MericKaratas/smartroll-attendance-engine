@@ -13,5 +13,5 @@ public class Detection
     
     public required Classroom Classroom { get; set; }
     
-    public DateTime DetectedAt { get; set; } = DateTime.UtcNow;
+    public required DateTime DetectedAt { get; set; } = DateTime.UtcNow;
 }
