@@ -2,7 +2,6 @@ using System.Reflection;
 using System.Security.Claims;
 using System.Text;
 using AttendanceEngine.DataService.Data;
-using AttendanceEngine.DataService.Repositories.Common;
 using AttendanceEngine.Services.Services;
 using AttendanceEngine.Services.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -24,14 +23,17 @@ builder.Services.AddOpenApi();
 builder.Services.AddMemoryCache();
 builder.Services.AddControllers();
 
+builder.Services.AddScoped(typeof(IRepository<,>), typeof(RepositoryBase<,>));
+
 builder.Services.AddScoped<IAttendanceService, AttendanceService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+builder.Services.AddScoped<IBroadcasterService, BroadcasterService>();
 builder.Services.AddScoped<IClassroomService, ClassroomService>();
 builder.Services.AddScoped<ICourseService, CourseService>();
-builder.Services.AddScoped<IDetectionService, DetectionService>();
-builder.Services.AddScoped<IDeviceService, DeviceService>();
 builder.Services.AddScoped<IIdentityService, IdentityService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IPhoneService, PhoneService>();
+builder.Services.AddScoped<IRepeatingSessionService, RepeatingSessionService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<IStaffService, StaffService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
@@ -192,7 +194,7 @@ if (app.Environment.IsDevelopment())
     {
         options.DocumentTitle = "SMARTROLL - Attendance API";
         options.SwaggerEndpoint("/swagger/v1/swagger.json", "Attendance Engine API v1");
-        options.RoutePrefix = "docs"; // Set Swagger UI at the app's root
+        options.RoutePrefix = "docs";
         options.DocExpansion(DocExpansion.None);
         options.EnableFilter();
         options.DisplayRequestDuration();

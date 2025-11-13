@@ -1,30 +1,26 @@
 using System.Text.Json;
 using AttendanceEngine.Entities.DbSet.Academic;
-using AttendanceEngine.Entities.DbSet.Attendance;
 using AttendanceEngine.Entities.DbSet.Device;
 using AttendanceEngine.Entities.DbSet.Identity;
-using AttendanceEngine.Entities.DbSet.Schedule;
 using AttendanceEngine.Entities.DbSet.Users;
 using Microsoft.EntityFrameworkCore;
 
 
 namespace AttendanceEngine.DataService.Data;
 
-public class AttendanceContext : DbContext
+public class AttendanceContext(DbContextOptions<AttendanceContext> options) : DbContext(options)
 {
-
-    public AttendanceContext(DbContextOptions<AttendanceContext> options) : base(options)
-    {
-        
-    }
     // User
     public DbSet<User> Users { get; set; }
     public DbSet<Student> Students { get; set; }
     public DbSet<Staff> Staffs { get; set; }
     
+    // Identity
     public DbSet<Credentials> Credentials { get; set; }
     public DbSet<Identity> Identities { get; set; }
+    public DbSet<Identification> Identifications { get; set; }
     
+    // Academic
     public DbSet<Device> Devices { get; set; }
     public DbSet<Detection> Detections { get; set; }
     public DbSet<Session> Sessions { get; set; }

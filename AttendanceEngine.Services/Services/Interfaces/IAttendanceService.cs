@@ -1,6 +1,10 @@
-namespace AttendanceEngine.Services.Services;
+using AttendanceEngine.Services.Services.Common;
+
+namespace AttendanceEngine.Services.Services.Interfaces;
 
 public interface IAttendanceService
 {
-    Task<(bool Status, string Message, bool wasPresent)> hasAttended(string username, Guid sessionId);
+
+    Task<ServiceResult<bool>> CheckCurrent(string username);
+    Task<ServiceResult<bool>> HasAttended(string username, Guid sessionId);
 }

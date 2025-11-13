@@ -1,48 +1,75 @@
-﻿using AttendanceEngine.DataService.Repositories.Common;
+﻿using AttendanceEngine.DataService.Data;
 using AttendanceEngine.Entities.DbSet.Users;
+using AttendanceEngine.Services.Dtos.Student;
+using AttendanceEngine.Services.Services.Common;
 using AttendanceEngine.Services.Services.Interfaces;
 
 namespace AttendanceEngine.Services.Services;
 
-public class StudentService(IUnitOfWork unitOfWork) : IStudentService
+public class StudentService(IUnitOfWork unitOfWork)
+    : CrudServiceBase<string, Student, StudentCreateDto, StudentUpdateDto, StudentReadDto>(
+        unitOfWork,
+        unitOfWork.Students,
+        dto => MapCreateToEntity(unitOfWork, dto),
+        (dto, entity) => MapUpdateToEntity(unitOfWork, dto, entity),
+        MapEntityToRead)
+    , IStudentService
 {
-    public async Task<(bool Success, string Message)> CreateStudent(string username, string name, string studentNumber, string department, string advisorUsername)
-    {
-        
-        var exists = await unitOfWork.Users.IsExist(username);
-        
-        if(exists) return (false, "Username already exists");
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
-        
-        var advisor = await unitOfWork.Staffs.GetByKey(advisorUsername);
-        if(advisor == null) return (false, "Advisor does not exist");
-        
-        var student = new Student
+    private const string UsernameExistsMessage = "Username already exists.";
+    private const string AdvisorNotFoundMessage = "Advisor does not exist.";
+
+    public override async Task<ServiceResult<StudentReadDto>> CreateAsync(StudentCreateDto dto)
+    {
+        var usernameInUse = await _unitOfWork.Users.IsExist(dto.Username);
+        if (usernameInUse)
+            return ServiceResult<StudentReadDto>.Conflict(UsernameExistsMessage);
+
+        var advisor = await _unitOfWork.Staffs.GetByKey(dto.AdvisorUsername);
+        if (advisor is null)
+            return ServiceResult<StudentReadDto>.NotFound(AdvisorNotFoundMessage);
+
+        return await base.CreateAsync(dto);
+    }
+
+    private static async Task<Student> MapCreateToEntity(IUnitOfWork unitOfWork, StudentCreateDto dto)
+    {
+        var advisor = await unitOfWork.Staffs.GetByKey(dto.AdvisorUsername)
+                     ?? throw new InvalidOperationException(AdvisorNotFoundMessage);
+
+        return new Student
         {
-            Username = username,
-            Name = name,
-            StudentNumber = studentNumber,
-            Department = department,
+            Username = dto.Username,
+            Name = dto.Name,
+            Department = dto.Department,
+            Year = dto.Year,
+            Semester = dto.Semester,
             Advisor = advisor
         };
-        
-        await unitOfWork.Students.Add(student);
-        var result = await unitOfWork.CommitAsync();
-
-        return result ? (true, "Successfully created student entry") : (false, "Failed to create student");
     }
 
-    public async Task<(bool Success, string Message)> DeleteStudent(string username)
+    private static async Task<Student> MapUpdateToEntity(IUnitOfWork unitOfWork, StudentUpdateDto dto, Student entity)
     {
-        var exists = await unitOfWork.Students.IsExist(username);
-    
-        if (!exists) 
-            return (false, "Student not found");
-    
-        await unitOfWork.Students.Delete(username);
-        
-        var result = await unitOfWork.CommitAsync();
-        
-        return !result ? (false, "Failed to delete student") : (true, "Student deleted successfully");
+        var advisor = await unitOfWork.Staffs.GetByKey(dto.AdvisorUsername)
+                     ?? throw new InvalidOperationException(AdvisorNotFoundMessage);
+
+        entity.Name = dto.Name;
+        entity.Department = dto.Department;
+        entity.Year = dto.Year;
+        entity.Semester = dto.Semester;
+        entity.Advisor = advisor;
+
+        return entity;
     }
+
+    private static Task<StudentReadDto> MapEntityToRead(Student entity) =>
+        Task.FromResult(
+            new StudentReadDto(
+                entity.Username,
+                entity.Name,
+                entity.Department,
+                entity.Year,
+                entity.Semester,
+                entity.Advisor.Username));
 }

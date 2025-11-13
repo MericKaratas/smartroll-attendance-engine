@@ -8,9 +8,10 @@ public class Classroom
     public Guid Id { get; set; }
     
     [MaxLength(64)]
-    public string Name { get; set; } = string.Empty;
+    public required string Name { get; set; }
     
     [MaxLength(256)]
     public string? Location { get; set; }
     
+    public ICollection<Device.Device> Devices { get; set; } = new List<Device.Device>();
 }
