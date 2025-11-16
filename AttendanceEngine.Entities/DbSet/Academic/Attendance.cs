@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using AttendanceEngine.Entities.DbSet.Schedule;
 using AttendanceEngine.Entities.DbSet.Users;
 
-namespace AttendanceEngine.Entities.DbSet.Attendance;
+namespace AttendanceEngine.Entities.DbSet.Academic;
 
 public class Attendance
 {
@@ -13,9 +13,7 @@ public class Attendance
     
     public required Student Student { get; set; }
     
-    public required bool IsPresent { get; set; }
-    
-    public required bool IsPerson { get; set; }
+    public required Identity.Identity UsedIdentity { get; set; }
     
     public DateTime AttendanceTime { get; set; }
 }

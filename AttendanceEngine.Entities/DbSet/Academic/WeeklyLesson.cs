@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using AttendanceEngine.Entities.DbSet.Academic;
+using AttendanceEngine.Entities.DbSet.Schedule;
 
-namespace AttendanceEngine.Entities.DbSet.Schedule;
+namespace AttendanceEngine.Entities.DbSet.Academic;
 
 public class WeeklyLesson
 {

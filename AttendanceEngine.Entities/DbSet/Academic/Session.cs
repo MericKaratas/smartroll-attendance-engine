@@ -16,11 +16,9 @@ public class Session
     
     public required Course Course { get; set; }
     
-    public required bool IsCancelled { get; set; }
-    
-    public string? CancelReason { get; set; }
+    public Cancellation? Cancellation { get; set; }
     
     public WeeklyLesson? WeeklyLesson { get; set; }
     
-    public ICollection<Attendance.Attendance> Attendances { get; set; } = new List<Attendance.Attendance>();
+    public ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
 }

@@ -6,9 +6,11 @@ namespace AttendanceEngine.Entities.DbSet.Device;
 public class Device
 {
     [Key]
-    public required Guid Marker { get; set; }
+    public required Guid Id { get; set; }
     
-    public required Classroom Classroom { get; set; }
+    public Classroom? Classroom { get; set; }
     
     public required DateTime RegisteredAt { get; set; }
+    
+    public ICollection<Broadcast> Broadcasts { get; set; } = new List<Broadcast>();
 }
