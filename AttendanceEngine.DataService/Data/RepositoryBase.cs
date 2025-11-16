@@ -1,8 +1,7 @@
-﻿using AttendanceEngine.DataService.Data;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
-namespace AttendanceEngine.DataService.Repositories.Common;
+namespace AttendanceEngine.DataService.Data;
 
 
 public class RepositoryBase<TK, TV>(AttendanceContext context, ILogger logger) : IRepository<TK, TV> where TV : class

@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace AttendanceEngine.DataService.Repositories.Common;
+namespace AttendanceEngine.DataService.Data;
 
 public interface IRepository<in TKey, TEntity> where TEntity : class
 {
