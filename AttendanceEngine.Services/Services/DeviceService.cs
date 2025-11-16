@@ -1,4 +1,4 @@
-﻿using AttendanceEngine.DataService.Repositories.Common;
+﻿using AttendanceEngine.DataService.Data;
 using AttendanceEngine.Entities.DbSet.Device;
 using AttendanceEngine.Services.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -43,7 +43,7 @@ public class DeviceService(IUnitOfWork unitOfWork, IMemoryCache cache) : IDevice
 
         var device = new Device
         {
-            Marker = marker,
+            Id = marker,
             Classroom = classroom,
             RegisteredAt = DateTime.UtcNow
         };
@@ -60,7 +60,7 @@ public class DeviceService(IUnitOfWork unitOfWork, IMemoryCache cache) : IDevice
     {
         var device = await unitOfWork.Devices.Table
             .Include(d => d.Classroom)
-            .Where(d => d.Marker == marker)
+            .Where(d => d.Id == marker)
             .FirstOrDefaultAsync();
         
         if(device == null) return (false, "Device is not registered", null);

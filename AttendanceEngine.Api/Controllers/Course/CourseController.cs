@@ -10,6 +10,7 @@ namespace AttendanceEngine.Api.Controllers.Course;
 [Authorize(Roles = "Admin")]
 public class CourseController(ICourseService courseService) : ControllerBase
 {
+    
     [HttpGet("{courseId:guid}")]
     public async Task<IActionResult> GetCourse(Guid courseId)
     {

@@ -27,8 +27,4 @@
       <ProjectReference Include="..\AttendanceEngine.Services\AttendanceEngine.Services.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Controllers\Common\" />
-    </ItemGroup>
-
 </Project>

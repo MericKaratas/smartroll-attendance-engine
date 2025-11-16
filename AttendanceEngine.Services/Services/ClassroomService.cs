@@ -1,4 +1,4 @@
-using AttendanceEngine.DataService.Repositories.Common;
+using AttendanceEngine.DataService.Data;
 using AttendanceEngine.Entities.DbSet.Academic;
 using AttendanceEngine.Services.Services.Interfaces;
 

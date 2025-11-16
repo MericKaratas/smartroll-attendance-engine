@@ -1,4 +1,4 @@
-using AttendanceEngine.DataService.Repositories.Common;
+using AttendanceEngine.DataService.Data;
 using Microsoft.EntityFrameworkCore;
 
 namespace AttendanceEngine.Services.Services;

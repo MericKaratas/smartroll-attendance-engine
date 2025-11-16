@@ -1,6 +1,6 @@
 ﻿using System.Net.Http.Headers;
 using System.Text.Json;
-using AttendanceEngine.DataService.Repositories.Common;
+using AttendanceEngine.DataService.Data;
 using AttendanceEngine.Entities.DbSet.Identity;
 using AttendanceEngine.Services.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
@@ -37,7 +37,7 @@ public class IdentityService(IUnitOfWork unitOfWork, IHttpClientFactory httpClie
             {
                 Id = Guid.NewGuid(),
                 Student = student,
-                distance = distance,
+                AverageDistance = distance,
                 IdentifiedAt = DateTime.UtcNow
             });
 

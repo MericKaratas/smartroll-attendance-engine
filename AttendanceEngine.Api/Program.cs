@@ -2,8 +2,8 @@ using System.Reflection;
 using System.Security.Claims;
 using System.Text;
 using AttendanceEngine.DataService.Data;
-using AttendanceEngine.DataService.Repositories.Common;
 using AttendanceEngine.Services.Services;
+using AttendanceEngine.Services.Services.Common;
 using AttendanceEngine.Services.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -193,7 +193,7 @@ if (app.Environment.IsDevelopment())
     {
         options.DocumentTitle = "SMARTROLL - Attendance API";
         options.SwaggerEndpoint("/swagger/v1/swagger.json", "Attendance Engine API v1");
-        options.RoutePrefix = "docs"; // Set Swagger UI at the app's root
+        options.RoutePrefix = "docs";
         options.DocExpansion(DocExpansion.None);
         options.EnableFilter();
         options.DisplayRequestDuration();
