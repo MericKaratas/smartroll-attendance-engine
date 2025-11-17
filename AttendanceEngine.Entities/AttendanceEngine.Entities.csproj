@@ -14,8 +14,4 @@
       <ProjectReference Include="..\AttendanceEngine.Common\AttendanceEngine.Common.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Dtos\Admin\" />
-    </ItemGroup>
-
 </Project>

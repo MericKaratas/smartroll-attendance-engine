@@ -1,8 +1,6 @@
-﻿namespace AttendanceEngine.Services.Services.Interfaces;
+﻿using AttendanceEngine.Services.Dtos.Staff;
+using AttendanceEngine.Services.Services.Common;
 
-public interface IStaffService
-{
-    Task<(bool Success, string Message)> CreateStaff(string username, string name, bool admin);
-    
-    Task<(bool Success, string Message)> DeleteStaff(string username);
-}
+namespace AttendanceEngine.Services.Services.Interfaces;
+
+public interface IStaffService : ICrudService<string, StaffCreateDto, StaffUpdateDto, StaffReadDto>;

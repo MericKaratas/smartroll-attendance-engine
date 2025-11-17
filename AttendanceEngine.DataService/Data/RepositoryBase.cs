@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 namespace AttendanceEngine.DataService.Data;
 
 
-public class RepositoryBase<TK, TV>(AttendanceContext context, ILogger logger) : IRepository<TK, TV> where TV : class
+public class RepositoryBase<TK, TV>(AttendanceContext context, ILogger<RepositoryBase<TK, TV>> logger) : IRepository<TK, TV> where TV : class
 {
     protected readonly ILogger Logger = logger;
     public DbSet<TV> Table { get; } = context.Set<TV>();
@@ -19,7 +19,6 @@ public class RepositoryBase<TK, TV>(AttendanceContext context, ILogger logger) :
         return await Table.FindAsync(key);
     }
     
-
     public virtual async Task<bool> Add(TV entity)
     {
         var result = await Table.AddAsync(entity);

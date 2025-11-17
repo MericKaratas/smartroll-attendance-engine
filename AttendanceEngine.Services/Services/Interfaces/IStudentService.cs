@@ -1,8 +1,6 @@
-﻿namespace AttendanceEngine.Services.Services.Interfaces;
+﻿using AttendanceEngine.Services.Dtos.Student;
+using AttendanceEngine.Services.Services.Common;
 
-public interface IStudentService
-{
-    Task<(bool Success, string Message)> CreateStudent(string username, string name, string studentNumber, string department, string advisorUsername);
-    
-    Task<(bool Success, string Message)> DeleteStudent(string username);
-}
+namespace AttendanceEngine.Services.Services.Interfaces;
+
+public interface IStudentService : ICrudService<string, StudentCreateDto, StudentUpdateDto, StudentReadDto>;

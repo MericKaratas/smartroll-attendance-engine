@@ -1,12 +1,11 @@
-﻿namespace AttendanceEngine.Services.Services.Interfaces;
+﻿using AttendanceEngine.Services.Dtos.Session;
+using AttendanceEngine.Services.Services.Common;
 
-public interface ISessionService
+namespace AttendanceEngine.Services.Services.Interfaces;
+
+public interface ISessionService : ICrudService<Guid, SessionCreateDto, SessionUpdateDto, SessionReadDto>
 {
-    Task <(bool Status, string Message, Guid? SessionId)> CreateSession(Guid classroomId, Guid courseId, DateTime startTime, DateTime endTime);
-   
-    Task <(bool Status, string Message)> CancelSession(Guid sessionId, string reason);
-
-    Task<(bool Status, string Message, ICollection<Guid>? sessions )> GetAll(string username);
-    
-    Task<(bool Status, string Message, Guid? sessionId)> GetNext(string username);
+    Task<ServiceResult<bool>> CancelSessionAsync(Guid sessionId, SessionCancelDto dto);
+    Task<ServiceResult<bool>> ReactivateSessionAsync(Guid sessionId);
+    Task<ServiceResult<SessionReadDto>> GetNextSessionForStudentAsync(string studentUsername);
 }

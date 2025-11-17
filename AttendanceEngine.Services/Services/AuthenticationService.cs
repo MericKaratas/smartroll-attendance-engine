@@ -2,6 +2,8 @@
 using System.Text;
 using AttendanceEngine.DataService.Data;
 using AttendanceEngine.Entities.DbSet.Users;
+using AttendanceEngine.Services.Dtos.Authentication;
+using AttendanceEngine.Services.Services.Common;
 using AttendanceEngine.Services.Services.Interfaces;
 
 namespace AttendanceEngine.Services.Services;
@@ -9,37 +11,36 @@ namespace AttendanceEngine.Services.Services;
 public class AuthenticationService(IUnitOfWork unitOfWork, IJwtService jwtService) : IAuthenticationService
 {
     
-    public async Task<(bool Success, string Message, string? Token)> AuthenticateAsync(string username, string password)
+    public async Task<ServiceResult<AuthenticationResultDto>> AuthenticateAsync(AuthenticationRequestDto request)
     {
-        var user = await unitOfWork.Users.GetByKey(username);
-        
-        if(user == null) return (false, "User does not have an account", null);
-        
-        if(user.Credentials == null) return (false, "User is not registered", null);
-        
-        if(!VerifyPassword(password, user.Credentials.PasswordHash, user.Credentials.PasswordSalt))
-            return (false, "Invalid username or password", null);
+        var user = await unitOfWork.Users.GetByKey(request.Username);
+
+        if (user == null) return ServiceResult<AuthenticationResultDto>.NotFound("User does not have an account");
+
+        if (user.Credentials == null) return ServiceResult<AuthenticationResultDto>.ValidationError("User is not registered");
+
+        if (!VerifyPassword(request.Password, user.Credentials.PasswordHash, user.Credentials.PasswordSalt))
+            return ServiceResult<AuthenticationResultDto>.Unauthorized("Invalid username or password");
 
         var token = jwtService.GenerateToken(user);
-
-        return (true, "Authenticated successfully", token);
+        return ServiceResult<AuthenticationResultDto>.Ok(new AuthenticationResultDto(token));
     }
 
-    public async Task<(bool Success, string Message)> RegisterAsync(string username, string password)
+    public async Task<ServiceResult<RegistrationResultDto>> RegisterAsync(RegistrationRequestDto request)
     {
-        var user = await unitOfWork.Users.GetByKey(username);
-        
-        if(user == null) return (false, "User does not have an account");
-        
-        var credentials = CreatePasswordHash(password);
-        
+        var user = await unitOfWork.Users.GetByKey(request.Username);
+
+        if (user == null) return ServiceResult<RegistrationResultDto>.NotFound("User does not have an account");
+
+        var credentials = CreatePasswordHash(request.Password);
+
         user.Credentials = credentials;
         await unitOfWork.Users.Update(user);
-        
+
         var result = await unitOfWork.CommitAsync();
         return result
-            ? (true, "User registered successfully")
-            : (false, "Failed to register user");
+            ? ServiceResult<RegistrationResultDto>.Created(new RegistrationResultDto("User registered successfully"))
+            : ServiceResult<RegistrationResultDto>.Internal("Failed to register user");
     }
 
     public async Task<bool> HasCredentials(string username)

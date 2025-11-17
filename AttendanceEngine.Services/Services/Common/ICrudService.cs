@@ -1,6 +1,6 @@
 ﻿namespace AttendanceEngine.Services.Services.Common;
 
-public interface ICrudService<TKey, TCreateDto, TUpdateDto, TReadDto>
+public interface ICrudService<in TKey, in TCreateDto, in TUpdateDto, TReadDto>
 {
     Task<ServiceResult<IEnumerable<TReadDto>>> GetAllAsync();
     Task<ServiceResult<TReadDto>> GetByIdAsync(TKey id);
