@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using AttendanceEngine.Entities.DbSet.Schedule;
 using AttendanceEngine.Entities.DbSet.Users;
 
 namespace AttendanceEngine.Entities.DbSet.Academic;
@@ -17,9 +16,7 @@ public class Course
     
     public ICollection<Staff> Teachers { get; set; } = new List<Staff>();
     
-    public ICollection<WeeklyLesson> WeeklyLessons { get; set; } = new List<WeeklyLesson>();
+    public ICollection<RepeatingSession> RepeatingSessions { get; set; } = new List<RepeatingSession>();
     
     public ICollection<Student> Students { get; set; } = new List<Student>();
-    
-    public ICollection<Session> Sessions { get; set; } = new List<Session>();
 }

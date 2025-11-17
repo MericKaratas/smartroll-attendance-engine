@@ -1,16 +1,12 @@
-﻿using AttendanceEngine.Entities.DbSet.Academic;
+﻿using AttendanceEngine.Services.Dtos.Course;
+using AttendanceEngine.Services.Services.Common;
 
 namespace AttendanceEngine.Services.Services.Interfaces;
 
-public interface ICourseService
+public interface ICourseService : ICrudService<Guid, CourseCreateDto, CourseUpdateDto, CourseReadDto>
 {
-    Task<(bool Status, string Message)> CreateCourse(string name, string code);
-    
-    Task<(bool Status, string Message)> DeleteCourse(Guid courseId);
-    
-    Task<(bool Status, string Message, Course? Course)> GetCourse(Guid courseId);
-    
-    Task<(bool Status, string Message, Course[] Courses)> GetCourses();
-
-    Task<(bool Status, string Message)> AddStudent(Guid courseId, string username);
+    Task<ServiceResult<bool>> AddStudentAsync(Guid courseId, string studentUsername);
+    Task<ServiceResult<bool>> RemoveStudentAsync(Guid courseId, string studentUsername);
+    Task<ServiceResult<bool>> AddTeacherAsync(Guid courseId, string staffUsername);
+    Task<ServiceResult<bool>> RemoveTeacherAsync(Guid courseId, string staffUsername);
 }

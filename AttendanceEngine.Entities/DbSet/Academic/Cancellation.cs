@@ -1,5 +1,4 @@
-﻿using AttendanceEngine.Entities.DbSet.Schedule;
-using AttendanceEngine.Entities.DbSet.Users;
+﻿using AttendanceEngine.Entities.DbSet.Users;
 
 namespace AttendanceEngine.Entities.DbSet.Academic;
 

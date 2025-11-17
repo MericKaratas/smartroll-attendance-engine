@@ -1,7 +1,6 @@
 ﻿using AttendanceEngine.Entities.DbSet.Academic;
 using AttendanceEngine.Entities.DbSet.Device;
 using AttendanceEngine.Entities.DbSet.Identity;
-using AttendanceEngine.Entities.DbSet.Schedule;
 using AttendanceEngine.Entities.DbSet.Users;
 
 namespace AttendanceEngine.DataService.Data;
@@ -16,9 +15,12 @@ public interface IUnitOfWork
     
     IRepository<string, Student> Students { get; }
     
-    IRepository<Guid, Device> Devices { get; }
+    IRepository<Guid, Phone> Phones { get; }
+    IRepository<Guid, Broadcaster> Broadcasters { get; }
     
     IRepository<Guid, Session> Sessions { get; }
+    
+    IRepository<Guid, RepeatingSession> RepeatingSessions { get; }
     
     IRepository<Guid, Course> Courses { get; }
     

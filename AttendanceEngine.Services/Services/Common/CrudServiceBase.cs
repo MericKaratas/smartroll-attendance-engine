@@ -2,73 +2,113 @@
 
 namespace AttendanceEngine.Services.Services.Common;
 
-public class CrudServiceBase<TKey, TEntity, TCreateDto, TUpdateDto, TReadDto>
-    : ICrudService<TKey, TCreateDto, TUpdateDto, TReadDto>
+public class CrudServiceBase<TKey, TEntity, TCreateDto, TUpdateDto, TReadDto>(
+    IUnitOfWork unitOfWork,
+    IRepository<TKey, TEntity> repository,
+    Func<TCreateDto, Task<TEntity>> mapCreateToEntity,
+    Func<TUpdateDto, TEntity, Task<TEntity>> mapUpdateToEntity,
+    Func<TEntity, Task<TReadDto>> mapEntityToRead
+) : ICrudService<TKey, TCreateDto, TUpdateDto, TReadDto>
     where TEntity : class
 {
- private readonly IRepository<TKey, TEntity> _repository;
-        private readonly Func<TCreateDto, TEntity> _mapCreateToEntity;
-        private readonly Action<TUpdateDto, TEntity> _mapUpdateToEntity;
-        private readonly Func<TEntity, TReadDto> _mapEntityToRead;
+    private const string NotFoundMessage = "Entity not found.";
+    private const string CreateFailedMessage = "Failed to create entity.";
+    private const string UpdateFailedMessage = "Failed to update entity.";
+    private const string DeleteFailedMessage = "Failed to delete entity.";
+    private const string RetrieveFailedMessage = "Failed to retrieve entity.";
 
-        public CrudServiceBase(
-            IRepository<TKey, TEntity> repository,
-            Func<TCreateDto, TEntity> mapCreateToEntity,
-            Action<TUpdateDto, TEntity> mapUpdateToEntity,
-            Func<TEntity, TReadDto> mapEntityToRead)
+    public virtual async Task<ServiceResult<IEnumerable<TReadDto>>> GetAllAsync()
+    {
+        try
         {
-            _repository = repository;
-            _mapCreateToEntity = mapCreateToEntity;
-            _mapUpdateToEntity = mapUpdateToEntity;
-            _mapEntityToRead = mapEntityToRead;
-        }
-
-        public async Task<ServiceResult<IEnumerable<TReadDto>>> GetAllAsync()
-        {
-            var entities = await _repository.All();
-            var dtoList = entities.Select(_mapEntityToRead);
+            var entities = await repository.All();
+            var tasks = entities.Select(mapEntityToRead).ToList(); // Force evaluation
+            var dtoList = await Task.WhenAll(tasks);
             return ServiceResult<IEnumerable<TReadDto>>.Ok(dtoList);
         }
-
-        public async Task<ServiceResult<TReadDto>> GetByIdAsync(TKey id)
+        catch (Exception)
         {
-            var entity = await _repository.GetByKey(id);
-            if (entity is null) return ServiceResult<TReadDto>.Fail("Entity not found.");
+            return ServiceResult<IEnumerable<TReadDto>>.Internal(RetrieveFailedMessage);
+        }
+    }
 
-            var dto = _mapEntityToRead(entity);
+    public virtual async Task<ServiceResult<TReadDto>> GetByIdAsync(TKey id)
+    {
+        try
+        {
+            var entity = await repository.GetByKey(id);
+            if (entity is null)
+                return ServiceResult<TReadDto>.NotFound(NotFoundMessage);
+
+            var dto = await mapEntityToRead(entity);
             return ServiceResult<TReadDto>.Ok(dto);
         }
-
-        public async Task<ServiceResult<TReadDto>> CreateAsync(TCreateDto dto)
+        catch (Exception)
         {
-            var entity = _mapCreateToEntity(dto);
-
-            var success = await _repository.Add(entity);
-            if (!success) return ServiceResult<TReadDto>.Fail("Failed to create entity.");
-
-            var readDto = _mapEntityToRead(entity);
-            return ServiceResult<TReadDto>.Ok(readDto);
+            return ServiceResult<TReadDto>.Internal(RetrieveFailedMessage);
         }
+    }
 
-        public async Task<ServiceResult<bool>> UpdateAsync(TKey id, TUpdateDto dto)
+    public virtual async Task<ServiceResult<TReadDto>> CreateAsync(TCreateDto dto)
+    {
+        try
         {
-            var entity = await _repository.GetByKey(id);
+            var entity = await mapCreateToEntity(dto);
+
+            await repository.Add(entity);
+            var success = await unitOfWork.CommitAsync();
+            if (!success)
+                return ServiceResult<TReadDto>.Internal(CreateFailedMessage);
+
+            var readDto = await mapEntityToRead(entity);
+            return ServiceResult<TReadDto>.Created(readDto);
+        }
+        catch (Exception)
+        {
+            return ServiceResult<TReadDto>.Internal(CreateFailedMessage);
+        }
+    }
+
+
+    public virtual async Task<ServiceResult<bool>> UpdateAsync(TKey id, TUpdateDto dto)
+    {
+        try
+        {
+            var entity = await repository.GetByKey(id);
             if (entity is null)
-                return ServiceResult<bool>.Fail("Entity not found.");
+                return ServiceResult<bool>.NotFound(NotFoundMessage);
 
-            _mapUpdateToEntity(dto, entity);
+            var updatedEntity = await mapUpdateToEntity(dto, entity);
 
-            var success = await _repository.Update(entity);
-            return success ? ServiceResult<bool>.Ok(true) : ServiceResult<bool>.Fail("Failed to update entity.");
+            await repository.Update(updatedEntity);
+            var success = await unitOfWork.CommitAsync();
+            return success
+                ? ServiceResult<bool>.Ok(true)
+                : ServiceResult<bool>.Internal(UpdateFailedMessage);
         }
-
-        public async Task<ServiceResult<bool>> DeleteAsync(TKey id)
+        catch (Exception)
         {
-            var exists = await _repository.IsExist(id);
-            if (!exists)
-                return ServiceResult<bool>.Fail("Entity not found.");
-
-            var success = await _repository.Delete(id);
-            return success ? ServiceResult<bool>.Ok(true) : ServiceResult<bool>.Fail("Failed to delete entity");
+            return ServiceResult<bool>.Internal(UpdateFailedMessage);
         }
+    }
+
+    public virtual async Task<ServiceResult<bool>> DeleteAsync(TKey id)
+    {
+        try
+        {
+            var exists = await repository.IsExist(id);
+            if (!exists)
+                return ServiceResult<bool>.NotFound(NotFoundMessage);
+
+            await repository.Delete(id);
+            var success = await unitOfWork.CommitAsync();
+            return success
+                ? ServiceResult<bool>.Ok(true)
+                : ServiceResult<bool>.Internal(DeleteFailedMessage);
+        }
+        catch (Exception)
+        {
+            return ServiceResult<bool>.Internal(DeleteFailedMessage);
+        }
+    }
 }

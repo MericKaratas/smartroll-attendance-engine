@@ -2,7 +2,6 @@ using System.Text.Json;
 using AttendanceEngine.Entities.DbSet.Academic;
 using AttendanceEngine.Entities.DbSet.Device;
 using AttendanceEngine.Entities.DbSet.Identity;
-using AttendanceEngine.Entities.DbSet.Schedule;
 using AttendanceEngine.Entities.DbSet.Users;
 using Microsoft.EntityFrameworkCore;
 

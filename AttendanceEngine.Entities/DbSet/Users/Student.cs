@@ -13,6 +13,7 @@ public class Student : User
     public int Semester { get; set; } = 0;
     
     public Identity.Identity? Identity { get; set; }
+    
     public required Staff Advisor { get; set; }
     
     public ICollection<Course> Courses { get; set; } = new List<Course>();

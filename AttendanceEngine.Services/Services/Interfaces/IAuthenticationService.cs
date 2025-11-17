@@ -1,11 +1,13 @@
-﻿namespace AttendanceEngine.Services.Services.Interfaces;
+﻿using AttendanceEngine.Services.Dtos.Authentication;
+using AttendanceEngine.Services.Services.Common;
+
+namespace AttendanceEngine.Services.Services.Interfaces;
 
 public interface IAuthenticationService
 {
-    Task<(bool Success, string Message, string? Token)> AuthenticateAsync(string username, string password);
+    Task<ServiceResult<AuthenticationResultDto>> AuthenticateAsync(AuthenticationRequestDto request);
 
-    Task<(bool Success, string Message)> RegisterAsync(string username, string password);
+    Task<ServiceResult<RegistrationResultDto>> RegisterAsync(RegistrationRequestDto request);
 
     Task<bool> HasCredentials(string username);
-    
 }

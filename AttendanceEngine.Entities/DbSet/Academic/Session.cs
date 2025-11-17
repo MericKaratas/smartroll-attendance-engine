@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using AttendanceEngine.Entities.DbSet.Academic;
 
-namespace AttendanceEngine.Entities.DbSet.Schedule;
+namespace AttendanceEngine.Entities.DbSet.Academic;
 
 public class Session
 {
@@ -18,7 +17,7 @@ public class Session
     
     public Cancellation? Cancellation { get; set; }
     
-    public WeeklyLesson? WeeklyLesson { get; set; }
+    public RepeatingSession? RepeatingSession { get; set; }
     
     public ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
 }
