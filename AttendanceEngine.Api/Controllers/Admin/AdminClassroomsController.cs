@@ -5,6 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AttendanceEngine.Api.Controllers.Admin;
 
-[Route("api/admin/classrooms/")]
+[Route("api/classrooms/")]
 public class AdminClassroomsController(IClassroomService service) 
     : AdminCrudController<Guid, ClassroomCreateDto, ClassroomUpdateDto, ClassroomReadDto>(service);

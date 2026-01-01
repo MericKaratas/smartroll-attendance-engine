@@ -5,6 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AttendanceEngine.Api.Controllers.Admin;
 
-[Route("api/admin/phones")]
+[Route("api/phones")]
 public class AdminPhonesController(IPhoneService service)
     : AdminCrudController<Guid, PhoneCreateDto, PhoneUpdateDto, PhoneReadDto>(service);

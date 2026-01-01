@@ -5,6 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AttendanceEngine.Api.Controllers.Admin;
 
-[Route("api/admin/repeating-sessions")]
+[Route("api/repeating-sessions")]
 public class AdminRepeatingSessionsController(IRepeatingSessionService service) 
     : AdminCrudController<Guid, RepeatingSessionCreateDto, RepeatingSessionUpdateDto, RepeatingSessionReadDto>(service);

@@ -5,6 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AttendanceEngine.Api.Controllers.Admin;
 
-[Route("api/admin/staff")]
+[Route("api/staff")]
 public class AdminStaffController(IStaffService service)
     : AdminCrudController<string, StaffCreateDto, StaffUpdateDto, StaffReadDto>(service);

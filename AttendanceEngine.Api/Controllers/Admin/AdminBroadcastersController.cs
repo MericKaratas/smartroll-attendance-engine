@@ -5,6 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AttendanceEngine.Api.Controllers.Admin;
 
-[Route("api/admin/broadcasters")]
+[Route("api/broadcasters")]
 public class AdminBroadcastersController(IBroadcasterService service)
     : AdminCrudController<Guid, BroadcasterCreateDto, BroadcasterUpdateDto, BroadcasterReadDto>(service);

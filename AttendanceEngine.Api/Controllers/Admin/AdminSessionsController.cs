@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AttendanceEngine.Api.Controllers.Admin;
 
-[Route("api/admin/sessions")]
+[Route("api/sessions")]
 public class AdminSessionsController(
     ISessionService service
 ) : AdminCrudController<Guid, SessionCreateDto, SessionUpdateDto, SessionReadDto>(service)
