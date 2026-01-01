@@ -23,6 +23,18 @@ builder.Services.AddOpenApi();
 builder.Services.AddMemoryCache();
 builder.Services.AddControllers();
 
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173", "http://localhost:5174") // Vite default ports
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
+    });
+});
+
 builder.Services.AddScoped(typeof(IRepository<,>), typeof(RepositoryBase<,>));
 
 builder.Services.AddScoped<IAttendanceService, AttendanceService>();
@@ -179,7 +191,7 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-
+app.UseCors("AllowFrontend");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
